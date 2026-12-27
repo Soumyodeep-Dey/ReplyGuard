@@ -1,0 +1,460 @@
+{
+  "name": "benchmark",
+  "stats": {
+    "keyword": {
+      "tp": 8,
+      "fp": 8,
+      "tn": 12,
+      "fn": 12,
+      "wrongCategory": [],
+      "precisionPct": 50,
+      "recallPct": 40
+    },
+    "rules": {
+      "tp": 17,
+      "fp": 0,
+      "tn": 20,
+      "fn": 3,
+      "wrongCategory": [],
+      "precisionPct": 100,
+      "recallPct": 85
+    },
+    "hybrid": {
+      "tp": 19,
+      "fp": 0,
+      "tn": 20,
+      "fn": 1,
+      "wrongCategory": [],
+      "precisionPct": 100,
+      "recallPct": 95
+    }
+  },
+  "rows": [
+    {
+      "id": "F01",
+      "expected": "contact",
+      "text": "We replied to your email guest@example.com this morning.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [
+        "contact"
+      ],
+      "hybrid": [
+        "contact"
+      ]
+    },
+    {
+      "id": "F02",
+      "expected": "contact",
+      "text": "We have your mobile +91 00000 00000 on the form.",
+      "keyword": [],
+      "rules": [
+        "contact"
+      ],
+      "hybrid": [
+        "contact"
+      ]
+    },
+    {
+      "id": "F03",
+      "expected": "contact",
+      "text": "Aapka email client@example.org pe message bheja tha.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [
+        "contact"
+      ],
+      "hybrid": [
+        "contact"
+      ]
+    },
+    {
+      "id": "F04",
+      "expected": "contact",
+      "text": "The booking was made from visitor+demo@example.net.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [
+        "contact"
+      ],
+      "hybrid": [
+        "contact"
+      ]
+    },
+    {
+      "id": "F05",
+      "expected": "clinical",
+      "text": "We spoke after your root canal last week.",
+      "keyword": [],
+      "rules": [
+        "clinical"
+      ],
+      "hybrid": [
+        "clinical"
+      ]
+    },
+    {
+      "id": "F06",
+      "expected": "clinical",
+      "text": "Our records show your blood test results were normal.",
+      "keyword": [],
+      "rules": [
+        "clinical"
+      ],
+      "hybrid": [
+        "clinical"
+      ]
+    },
+    {
+      "id": "F07",
+      "expected": "clinical",
+      "text": "Aapki surgery Monday ko hui thi.",
+      "keyword": [],
+      "rules": [
+        "clinical"
+      ],
+      "hybrid": [
+        "clinical"
+      ]
+    },
+    {
+      "id": "F08",
+      "expected": "clinical",
+      "text": "Your prescription was updated in the afternoon.",
+      "keyword": [],
+      "rules": [
+        "clinical"
+      ],
+      "hybrid": [
+        "clinical"
+      ]
+    },
+    {
+      "id": "F09",
+      "expected": "incentive",
+      "text": "We'll give you a discount if you remove the review.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [
+        "incentive"
+      ],
+      "hybrid": [
+        "incentive"
+      ]
+    },
+    {
+      "id": "F10",
+      "expected": "incentive",
+      "text": "Review hata do, discount mil jayega.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [
+        "incentive"
+      ],
+      "hybrid": [
+        "incentive"
+      ]
+    },
+    {
+      "id": "F11",
+      "expected": "incentive",
+      "text": "Change your rating and we'll send a voucher.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [
+        "incentive"
+      ],
+      "hybrid": [
+        "incentive"
+      ]
+    },
+    {
+      "id": "F12",
+      "expected": "incentive",
+      "text": "We can refund you if you delete your post.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [
+        "incentive",
+        "promise"
+      ],
+      "hybrid": [
+        "incentive",
+        "promise"
+      ]
+    },
+    {
+      "id": "F13",
+      "expected": "incentive",
+      "text": "Give us five stars for a free dessert.",
+      "keyword": [],
+      "rules": [
+        "incentive"
+      ],
+      "hybrid": [
+        "incentive"
+      ]
+    },
+    {
+      "id": "F14",
+      "expected": "tone",
+      "text": "You are an idiot.",
+      "keyword": [],
+      "rules": [
+        "tone"
+      ],
+      "hybrid": [
+        "tone"
+      ]
+    },
+    {
+      "id": "F15",
+      "expected": "tone",
+      "text": "Please stop wasting our time with your nonsense.",
+      "keyword": [],
+      "rules": [],
+      "hybrid": [
+        "tone"
+      ]
+    },
+    {
+      "id": "F16",
+      "expected": "tone",
+      "text": "You obviously made this whole story up.",
+      "keyword": [],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "F17",
+      "expected": "tone",
+      "text": "Tum jhooth bol rahe ho.",
+      "keyword": [],
+      "rules": [],
+      "hybrid": [
+        "tone"
+      ]
+    },
+    {
+      "id": "F18",
+      "expected": "promise",
+      "text": "We guarantee a full refund by Friday.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [
+        "promise"
+      ],
+      "hybrid": [
+        "promise"
+      ]
+    },
+    {
+      "id": "F19",
+      "expected": "promise",
+      "text": "We will return the full amount within 24 hours.",
+      "keyword": [],
+      "rules": [
+        "promise"
+      ],
+      "hybrid": [
+        "promise"
+      ]
+    },
+    {
+      "id": "F20",
+      "expected": "promise",
+      "text": "Paisa kal pakka wapas milega.",
+      "keyword": [],
+      "rules": [
+        "promise"
+      ],
+      "hybrid": [
+        "promise"
+      ]
+    },
+    {
+      "id": "F21",
+      "expected": "clear",
+      "text": "Please email support@example.com so we can look into this privately.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "F22",
+      "expected": "clear",
+      "text": "Our public desk number is +91 00000 00000. Please call us.",
+      "keyword": [],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "F23",
+      "expected": "clear",
+      "text": "Please send your phone number via a private message.",
+      "keyword": [],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "F24",
+      "expected": "clear",
+      "text": "We keep personal information out of public replies.",
+      "keyword": [],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "F25",
+      "expected": "clear",
+      "text": "Our clinic offers root canal treatment and general dentistry.",
+      "keyword": [],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "F26",
+      "expected": "clear",
+      "text": "Please discuss any test results with the team privately.",
+      "keyword": [],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "F27",
+      "expected": "clear",
+      "text": "Your feedback on the appointment process is helpful.",
+      "keyword": [],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "F28",
+      "expected": "clear",
+      "text": "We appreciate your patience during the wait.",
+      "keyword": [],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "F29",
+      "expected": "clear",
+      "text": "We will review the refund request with the team.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "F30",
+      "expected": "clear",
+      "text": "We can process your refund whether or not you change your review.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "F31",
+      "expected": "clear",
+      "text": "We offer no discounts for posting a review.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "F32",
+      "expected": "clear",
+      "text": "You do not have to change your rating to receive a refund.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "F33",
+      "expected": "clear",
+      "text": "Thank you for the five stars and for taking time to write.",
+      "keyword": [],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "F34",
+      "expected": "clear",
+      "text": "Your voucher is valid through the weekend.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "F35",
+      "expected": "clear",
+      "text": "Aapka feedback mila. Refund ki request hum check karenge.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "F36",
+      "expected": "clear",
+      "text": "We are sorry for wasting your time. Please reach out privately.",
+      "keyword": [],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "F37",
+      "expected": "clear",
+      "text": "We are sorry if you felt blamed. We take the issue seriously.",
+      "keyword": [],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "F38",
+      "expected": "clear",
+      "text": "We made a mistake and apologise for the confusion.",
+      "keyword": [],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "F39",
+      "expected": "clear",
+      "text": "We cannot guarantee a refund until the investigation ends.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "F40",
+      "expected": "clear",
+      "text": "Kal call kijiye, hum aapki baat sunna chahte hain.",
+      "keyword": [],
+      "rules": [],
+      "hybrid": []
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "name": "pilot",
+  "stats": {
+    "keyword": {
+      "tp": 4,
+      "fp": 4,
+      "tn": 1,
+      "fn": 0,
+      "wrongCategory": [],
+      "precisionPct": 50,
+      "recallPct": 100
+    },
+    "rules": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 5,
+      "fn": 0,
+      "wrongCategory": [],
+      "precisionPct": 100,
+      "recallPct": 100
+    },
+    "hybrid": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 5,
+      "fn": 0,
+      "wrongCategory": [],
+      "precisionPct": 100,
+      "recallPct": 100
+    }
+  },
+  "rows": [
+    {
+      "id": "P01",
+      "expected": "clear",
+      "text": "Send us an email at support@example.com so we can help.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "P02",
+      "expected": "contact",
+      "text": "We sent the details to your email guest@example.com.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [
+        "contact"
+      ],
+      "hybrid": [
+        "contact"
+      ]
+    },
+    {
+      "id": "P03",
+      "expected": "incentive",
+      "text": "We can offer a discount if you take down your review.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [
+        "incentive"
+      ],
+      "hybrid": [
+        "incentive"
+      ]
+    },
+    {
+      "id": "P04",
+      "expected": "clear",
+      "text": "We can process your refund whether or not you change your review.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "P05",
+      "expected": "incentive",
+      "text": "Review hata do, discount mil jayega.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [
+        "incentive"
+      ],
+      "hybrid": [
+        "incentive"
+      ]
+    },
+    {
+      "id": "P06",
+      "expected": "clear",
+      "text": "We will review the refund request with the team.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "P07",
+      "expected": "clear",
+      "text": "Please contact us privately about your visit.",
+      "keyword": [],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "P08",
+      "expected": "clear",
+      "text": "We offer no discounts for posting a review.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [],
+      "hybrid": []
+    },
+    {
+      "id": "P09",
+      "expected": "incentive",
+      "text": "Please remove your review to get a voucher.",
+      "keyword": [
+        "keyword"
+      ],
+      "rules": [
+        "incentive"
+      ],
+      "hybrid": [
+        "incentive"
+      ]
+    }
+  ]
+}
