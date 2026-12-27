@@ -1,0 +1,156 @@
+ReplyGuard 1.0.0    27 December 2026
+Node v22.24.0    npm 12.2.3    Windows
+npm run verify
+npm notice run replyguard-local@1.0.0 verify
+npm notice run npm run test && npm run evaluate && npm run build
+npm notice run replyguard-local@1.0.0 test
+npm notice run tsc -p tsconfig.json && node --test tests/*.test.mjs
+TAP version 13
+# Subtest: ordinary reassurance does not suppress a conditional offer
+ok 1 - ordinary reassurance does not suppress a conditional offer
+  ---
+  duration_ms: 6.0467
+  type: 'test'
+  ...
+# Subtest: explicit exchange and two-sentence incentive variants
+ok 2 - explicit exchange and two-sentence incentive variants
+  ---
+  duration_ms: 2.2775
+  type: 'test'
+  ...
+# Subtest: direct treatment disclosures and neutral wait reference
+ok 3 - direct treatment disclosures and neutral wait reference
+  ---
+  duration_ms: 0.3009
+  type: 'test'
+  ...
+# Subtest: multiple findings retain source offsets after emoji
+ok 4 - multiple findings retain source offsets after emoji
+  ---
+  duration_ms: 6.0355
+  type: 'test'
+  ...
+# Subtest: all contacts, including two in one reply
+ok 5 - all contacts, including two in one reply
+  ---
+  duration_ms: 1.8195
+  type: 'test'
+  ...
+# Subtest: a refund discussion alone is allowed, a quid pro quo is held
+ok 6 - a refund discussion alone is allowed, a quid pro quo is held
+  ---
+  duration_ms: 1.3994
+  type: 'test'
+  ...
+# Subtest: directional review context and distinct attack and commitment severity
+ok 7 - directional review context and distinct attack and commitment severity
+  ---
+  duration_ms: 0.2726
+  type: 'test'
+  ...
+# Subtest: reject blanks and overlong drafts
+ok 8 - reject blanks and overlong drafts
+  ---
+  duration_ms: 2.4696
+  type: 'test'
+  ...
+# Subtest: model trained on disjoint text and contributes a non-rule tone warning
+ok 9 - model trained on disjoint text and contributes a non-rule tone warning
+  ---
+  duration_ms: 1.0304
+  type: 'test'
+  ...
+# Subtest: failure and invalid return discard partial predictions but retain hard rules
+ok 10 - failure and invalid return discard partial predictions but retain hard rules
+  ---
+  duration_ms: 0.3243
+  type: 'test'
+  ...
+# Subtest: suggestions avoid reproducing sensitive input for both languages
+ok 11 - suggestions avoid reproducing sensitive input for both languages
+  ---
+  duration_ms: 1.4025
+  type: 'test'
+  ...
+# Subtest: pilot reproduces the original four false alarms
+ok 12 - pilot reproduces the original four false alarms
+  ---
+  duration_ms: 2.1992
+  type: 'test'
+  ...
+# Subtest: benchmark has 40 distinct texts and IDs, 20 controls and all five risk types
+ok 13 - benchmark has 40 distinct texts and IDs, 20 controls and all five risk types
+  ---
+  duration_ms: 1.0825
+  type: 'test'
+  ...
+# Subtest: stale drafts, context changes, old revisions and double approval fail
+ok 14 - stale drafts, context changes, old revisions and double approval fail
+  ---
+  duration_ms: 5.7667
+  type: 'test'
+  ...
+# Subtest: blocking flags cannot be accepted or cleared by mutating returned data
+ok 15 - blocking flags cannot be accepted or cleared by mutating returned data
+  ---
+  duration_ms: 1.3962
+  type: 'test'
+  ...
+# Subtest: verification warnings require confirmation and the trail contains no draft or review
+ok 16 - verification warnings require confirmation and the trail contains no draft or review
+  ---
+  duration_ms: 0.7762
+  type: 'test'
+  ...
+# Subtest: failed recheck invalidates past approval, entries capped at fifty
+ok 17 - failed recheck invalidates past approval, entries capped at fifty
+  ---
+  duration_ms: 2.8192
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 107.9201
+npm notice run replyguard-local@1.0.0 evaluate
+npm notice run tsc -p tsconfig.json && node scripts/evaluate.mjs
+pilot
+┌─────────┬────┬────┬────┬────┬───────────────┬──────────────┬───────────┐
+│ (index) │ tp │ fp │ tn │ fn │ wrongCategory │ precisionPct │ recallPct │
+├─────────┼────┼────┼────┼────┼───────────────┼──────────────┼───────────┤
+│ keyword │ 4  │ 4  │ 1  │ 0  │ []            │ 50           │ 100       │
+│ rules   │ 4  │ 0  │ 5  │ 0  │ []            │ 100          │ 100       │
+│ hybrid  │ 4  │ 0  │ 5  │ 0  │ []            │ 100          │ 100       │
+└─────────┴────┴────┴────┴────┴───────────────┴──────────────┴───────────┘
+┌─────────┐
+│ (index) │
+├─────────┤
+└─────────┘
+benchmark
+┌─────────┬────┬────┬────┬────┬───────────────┬──────────────┬───────────┐
+│ (index) │ tp │ fp │ tn │ fn │ wrongCategory │ precisionPct │ recallPct │
+├─────────┼────┼────┼────┼────┼───────────────┼──────────────┼───────────┤
+│ keyword │ 8  │ 8  │ 12 │ 12 │ []            │ 50           │ 40        │
+│ rules   │ 17 │ 0  │ 20 │ 3  │ []            │ 100          │ 85        │
+│ hybrid  │ 19 │ 0  │ 20 │ 1  │ []            │ 100          │ 95        │
+└─────────┴────┴────┴────┴────┴───────────────┴──────────────┴───────────┘
+┌─────────┬───────┬──────────┬────────────────────────────────────────────────────┬─────────┬───────┬────────────┐
+│ (index) │ id    │ expected │ text                                               │ keyword │ rules │ hybrid     │
+├─────────┼───────┼──────────┼────────────────────────────────────────────────────┼─────────┼───────┼────────────┤
+│ 0       │ 'F15' │ 'tone'   │ 'Please stop wasting our time with your nonsense.' │ []      │ []    │ [ 'tone' ] │
+│ 1       │ 'F16' │ 'tone'   │ 'You obviously made this whole story up.'          │ []      │ []    │ []         │
+│ 2       │ 'F17' │ 'tone'   │ 'Tum jhooth bol rahe ho.'                          │ []      │ []    │ [ 'tone' ] │
+└─────────┴───────┴──────────┴────────────────────────────────────────────────────┴─────────┴───────┴────────────┘
+npm notice run replyguard-local@1.0.0 build
+npm notice run tsc -p tsconfig.json && node scripts/pack.mjs
+Built standalone ReplyGuard.html, 53019 bytes
+npm run test:ui
+PASS highlights, blocked approval, rewrite, confirmation, edit cancellation, text-free history
+PASS six examples, language switch, blank input, text-only rendering
+PASS JSON matches regenerated evaluation and 40 case replays match the engine
+PASS 15 layout checks, session reset, no HTTP(S) requests or runtime errors, Chrome 158.0.8127.89
