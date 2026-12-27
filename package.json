@@ -1,16 +1,22 @@
 {
-  "name":"replyguard-local",
-  "version":"1.0.0",
-  "private":true,
-  "type":"module",
-  "description":"Local preflight checks for public replies to customer reviews",
-  "engines":{"node":">=22.13"},
-  "scripts":{
-    "build":"tsc -p tsconfig.json && node scripts/pack.mjs",
-    "test":"tsc -p tsconfig.json && node --test tests/*.test.mjs",
-    "evaluate":"tsc -p tsconfig.json && node scripts/evaluate.mjs",
-    "verify":"npm run test && npm run evaluate && npm run build",
-    "test:ui":"node tests/browser.mjs"
+  "name": "replyguard-local",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local preflight checks for public replies to customer reviews",
+  "engines": {
+    "node": ">=22.13"
   },
-  "devDependencies":{"typescript":"5.8.3","esbuild":"0.25.12","playwright":"1.57.0"}
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/pack.mjs",
+    "test": "tsc -p tsconfig.json && node --test tests/*.test.mjs",
+    "evaluate": "tsc -p tsconfig.json && node scripts/evaluate.mjs",
+    "verify": "npm run test && npm run evaluate && npm run build",
+    "test:ui": "node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "esbuild": "0.25.12",
+    "playwright": "1.57.0"
+  }
 }

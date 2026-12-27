@@ -1,0 +1,1924 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <title>ReplyGuard — Review workspace</title>
+    <style>
+      * {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    15px/1.52 'Segoe UI',
+    system-ui,
+    sans-serif;
+  color: #18243b;
+  background: #f5f7fb;
+  --blue: #214bcf;
+  --text: #18243b;
+  --sub: #56657b;
+  --line: #dce2ec;
+  --green: #08765a;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+button,
+select,
+textarea,
+input {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button,
+select,
+.row,
+.brand,
+nav,
+.offline,
+.top,
+.heading,
+.workspace,
+.stack,
+footer,
+.confirm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+button,
+select {
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 14px;
+  justify-content: center;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+button {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+button:disabled {
+  cursor: default;
+  color: #7b889d;
+  background: #e9edf4;
+}
+button:not(:disabled):hover {
+  color: #14339a;
+}
+button:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+  outline: 3px solid #81a0ff;
+  outline-offset: 3px;
+}
+.ic {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.frame {
+  max-width: 1176px;
+  padding: 0 32px;
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.top {
+  height: 74px;
+  gap: 64px;
+}
+.brand {
+  font-size: 22px;
+  letter-spacing: -0.9px;
+  font-weight: 720;
+  line-height: 1;
+}
+nav {
+  align-self: stretch;
+  gap: 30px;
+}
+nav button {
+  position: relative;
+  color: var(--sub);
+  gap: 8px;
+}
+nav button[aria-current] {
+  color: var(--blue);
+}
+nav button[aria-current]:after {
+  content: '';
+  position: absolute;
+  height: 3px;
+  bottom: -1px;
+  width: 100%;
+  background: var(--blue);
+}
+.offline {
+  margin-left: auto;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #316759;
+}
+.offline span {
+  width: 8px;
+  height: 8px;
+  background: #199575;
+  box-shadow: 0 0 0 4px #e5f6ef;
+  border-radius: 50%;
+}
+.heading,
+.split,
+footer {
+  justify-content: space-between;
+}
+.heading {
+  padding: 34px 0 26px;
+  gap: 20px;
+}
+h1 {
+  font-size: 34px;
+  letter-spacing: -1.35px;
+  line-height: 1.19;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+h2,
+.draftArea label {
+  font-weight: 650;
+  letter-spacing: -0.32px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.heading p,
+.explain,
+.note,
+#tip,
+.muted,
+.revision,
+footer {
+  color: var(--sub);
+}
+.outline,
+.primary,
+select {
+  background: white;
+  border: 1px solid #cdd6e4;
+  border-radius: 9px;
+  padding: 0 15px;
+  height: 42px;
+  gap: 7px;
+}
+select {
+  padding: 0 31px 0 13px;
+  appearance: none;
+  background: white
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M3 5l4 4 4-4' fill='none' stroke='%23475b7e' stroke-width='1.6'/%3E%3C/svg%3E")
+    no-repeat right 11px center;
+}
+.primary {
+  background: var(--blue);
+  color: white;
+  border: 0;
+  padding: 0 20px;
+}
+.primary:not(:disabled):hover {
+  color: white;
+  background: #12369f;
+}
+.outline:hover,
+select:hover {
+  background-color: #f9fbff;
+}
+.workspace {
+  align-items: flex-start;
+  gap: 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+.stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+}
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow:
+    0 3px 6px #223c6610,
+    0 1px 2px #223c6604;
+  min-width: 0;
+}
+.incoming,
+.draftArea,
+.template,
+.analysis,
+.pageCard {
+  padding: 22px 24px;
+}
+.incoming {
+  border-bottom: 1px solid var(--line);
+  border-radius: 16px 16px 0 0;
+  background: #fafbfe;
+}
+#quote,
+#rewrite,
+.explain {
+  margin-top: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #32425c;
+}
+.tag,
+.revision,
+.source {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  background: #edf1f8;
+  border-radius: 6px;
+  color: #53637c;
+}
+.link {
+  color: var(--blue);
+  gap: 5px;
+}
+.link .ic {
+  width: 16px;
+}
+#tip,
+.muted,
+.note,
+.explain,
+.confirm {
+  font-size: 13px;
+}
+#editor,
+#review {
+  margin: 13px 0 16px;
+  border-radius: 10px;
+  border: 1px solid #bdc9dc;
+  width: 100%;
+}
+#editor {
+  display: grid;
+  overflow: hidden;
+  position: relative;
+}
+#review {
+  height: 92px;
+  padding: 12px;
+  resize: vertical;
+  margin-bottom: 0;
+}
+#paint,
+#draft {
+  border: none;
+  grid-area: 1 / 1;
+  margin: 0;
+  padding: 13px 15px;
+  line-height: 1.73;
+  font-size: 16px;
+  letter-spacing: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-weight: 400;
+  background: transparent;
+  color: var(--text);
+  width: 100%;
+  height: 140px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: auto;
+  tab-size: 4;
+}
+#draft {
+  resize: none;
+  position: relative;
+  z-index: 1;
+}
+#editor:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #e3ebff;
+}
+#draft:focus {
+  outline: 0;
+}
+#paint,
+#paint mark {
+  color: transparent;
+  pointer-events: none;
+}
+#paint {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+mark {
+  background: #ffdfd8;
+  border-bottom: 2px solid #d2513b;
+  border-radius: 3px;
+}
+mark.verify {
+  background: #ffedbb;
+  border-color: #bf8110;
+}
+.template {
+  background: #f2f6ff;
+  border-color: #d2ddf9;
+}
+.template h2 {
+  color: #1e408d;
+}
+.template select {
+  height: 32px;
+  font-size: 13px;
+}
+.template .split:last-child {
+  margin-top: 14px;
+}
+.analysis {
+  padding: 23px 24px;
+}
+.analysis h2 {
+  font-size: 19px;
+}
+#summary {
+  padding: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #f1f4fa;
+  border-radius: 11px;
+  margin: 18px 0 4px;
+}
+#summary .ic {
+  width: 23px;
+  height: 23px;
+}
+#summary b {
+  font-size: 16px;
+  display: block;
+  font-weight: 650;
+  letter-spacing: -0.25px;
+}
+#summary small {
+  display: block;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+#summary.block {
+  color: #9a301f;
+  background: #fff0ec;
+}
+#summary.ready {
+  background: #e6f6ee;
+  color: #086347;
+}
+#summary.verify {
+  background: #fff5d9;
+  color: #805400;
+}
+.issue {
+  padding: 17px 0;
+  border-bottom: 1px solid #e6ebf3;
+}
+.issue button {
+  font-size: 15px;
+  text-align: left;
+  white-space: normal;
+  justify-content: flex-start;
+  gap: 8px;
+  font-weight: 650;
+}
+.issue button:hover {
+  text-decoration: underline;
+}
+.issue .ic {
+  color: #c14330;
+}
+.issue.verify .ic {
+  color: #9c650a;
+}
+.issue p {
+  margin: 6px 0 0 26px;
+  color: #506078;
+  font-size: 14px;
+  line-height: 1.52;
+}
+.source {
+  font-size: 11px;
+  flex: none;
+  font-weight: 500;
+}
+details {
+  font-size: 14px;
+  color: #4d6076;
+  margin: 15px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+details div {
+  margin-top: 8px;
+  font-size: 13px;
+}
+details .ic {
+  color: var(--green);
+  width: 16px;
+}
+.approval {
+  padding-top: 17px;
+  border-top: 1px solid #e4e9f1;
+  margin-top: 16px;
+}
+.confirm {
+  align-items: flex-start;
+  line-height: 1.45;
+  color: #495973;
+  gap: 10px;
+}
+.confirm input {
+  accent-color: var(--blue);
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 2px 0;
+}
+#approve {
+  width: 100%;
+  margin-top: 15px;
+}
+#approve.done {
+  background: #dbf4ec;
+  color: var(--green);
+}
+.note {
+  margin: 17px 0;
+}
+.note button {
+  display: inline;
+  font-size: inherit;
+}
+footer.frame {
+  font-size: 12px;
+  margin: 27px auto;
+  padding-top: 16px;
+  position: relative;
+}
+footer:before {
+  content: '';
+  position: absolute;
+  height: 1px;
+  top: 0;
+  left: 32px;
+  right: 32px;
+  background: var(--line);
+}
+.pageCard {
+  margin-bottom: 20px;
+}
+.scroll {
+  overflow-x: auto;
+}
+table {
+  margin: 15px 0 6px;
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+th,
+td {
+  text-align: right;
+  padding: 12px;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+th {
+  background: #f2f5fa;
+}
+#scores tr:last-child {
+  color: #1746c5;
+  font-weight: 600;
+}
+#takeaway {
+  font-size: 15px;
+  margin-top: 12px;
+}
+#cases,
+.record {
+  margin-top: 18px;
+}
+.record,
+.case {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  font-size: 14px;
+}
+.case p {
+  margin: 4px 0;
+}
+.case small,
+.record small {
+  color: var(--sub);
+}
+.record {
+  margin: 0;
+}
+.case button {
+  flex: none;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .top {
+    gap: 35px;
+  }
+  .frame {
+    max-width: 740px;
+    padding: 0 20px;
+  }
+  .top {
+    max-width: none;
+  }
+  nav {
+    gap: 18px;
+  }
+  footer:before {
+    left: 20px;
+    right: 20px;
+  }
+}
+@media (max-width: 670px) {
+  .top {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 15px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .brand svg {
+    width: 30px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    height: 51px;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  nav button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .heading {
+    padding: 23px 0 18px;
+    gap: 14px;
+  }
+  .heading p {
+    font-size: 14px;
+  }
+  h1 {
+    font-size: 28px;
+  }
+  .frame {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .options {
+    width: 100%;
+  }
+  .options select {
+    flex: 1;
+    min-width: 0;
+  }
+  .options button {
+    padding: 0 10px;
+  }
+  .incoming,
+  .template,
+  .draftArea,
+  .analysis,
+  .pageCard {
+    padding: 16px;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+  #scan {
+    padding: 0 12px;
+  }
+  .workspace,
+  .stack {
+    gap: 14px;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 2px 5px;
+  }
+  #paint,
+  #draft {
+    height: 165px;
+  }
+  footer.frame {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .pageCard > .split {
+    flex-wrap: wrap;
+  }
+  .issue .row {
+    flex-wrap: wrap;
+  }
+  #tip {
+    font-size: 12px;
+  }
+  .incoming .row {
+    gap: 6px;
+  }
+  .incoming h2 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 375px) {
+  .tag {
+    display: none;
+  }
+  nav .ic {
+    display: none;
+  }
+  .template .split {
+    flex-wrap: wrap;
+  }
+  .case {
+    flex-wrap: wrap;
+  }
+  .case .link {
+    margin-left: auto;
+  }
+}
+@media (forced-colors: active) {
+  #paint {
+    visibility: hidden;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <defs>
+        <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10" /></symbol>
+        <symbol id="shield" viewBox="0 0 24 24">
+          <path d="M12 3 4 6v6c0 5 8 10 8 10s8-5 8-10V6z" />
+          <path d="m8 12 3 3 5-6" />
+        </symbol>
+        <symbol id="chat" viewBox="0 0 24 24">
+          <path
+            d="M20 14a4 4 0 0 1-4 4H9l-5 3v-5a4 4 0 0 1-1-3V7a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4zM8 9h7m-7 4h4"
+          />
+        </symbol>
+        <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20h16M6 16v-5m6 5V4m6 12V8" /></symbol>
+        <symbol id="clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l4 2" />
+        </symbol>
+        <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></symbol>
+        <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></symbol>
+        <symbol id="ar" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></symbol>
+        <symbol id="warn" viewBox="0 0 24 24">
+          <path
+            d="M10.5 4a1.7 1.7 0 0 1 3 0L22 19a1.4 1.4 0 0 1-1.3 2H3.4A1.4 1.4 0 0 1 2 19zM12 9v5m0 3v.1"
+          />
+        </symbol>
+        <symbol id="pen" viewBox="0 0 24 24">
+          <path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4" />
+        </symbol>
+        <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6" /></symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="frame top">
+        <div class="brand">
+          <svg width="35" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <path
+              fill="#234edb"
+              d="M1 10A9 9 0 0 1 10 1h16a9 9 0 0 1 9 9v13a9 9 0 0 1-9 9H13L2 36 3 25a9 9 0 0 1-2-5Z"
+            />
+            <path
+              d="m10 17 5 5 11-11"
+              stroke="#fff"
+              stroke-width="3.7"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+          >ReplyGuard
+        </div>
+        <nav aria-label="Workspace">
+          <button data-page="desk" aria-current="page">
+            <svg class="ic"><use href="#chat" /></svg>Review
+          </button>
+          <button data-page="evidence">
+            <svg class="ic"><use href="#chart" /></svg>Evaluation
+          </button>
+          <button data-page="log">
+            <svg class="ic"><use href="#clock" /></svg>History
+          </button>
+        </nav>
+        <span class="offline" title="All checks run in this browser. Nothing is sent."
+          ><span></span>Local only</span
+        >
+      </div>
+    </header>
+    <main class="frame">
+      <section id="desk">
+        <div class="heading">
+          <div>
+            <h1>Review a reply</h1>
+            <p>Check a draft before it goes public. Nothing here gets posted.</p>
+          </div>
+          <div class="row options">
+            <select id="sample" aria-label="Load a synthetic example"></select
+            ><button class="outline" id="new">
+              <svg class="ic"><use href="#plus" /></svg>New draft
+            </button>
+          </div>
+        </div>
+        <div class="workspace">
+          <div class="stack">
+            <article class="card compose">
+              <div class="incoming">
+                <div class="row split">
+                  <div class="row">
+                    <h2>Customer review</h2>
+                    <span class="tag" id="synthetic">Synthetic</span>
+                  </div>
+                  <button class="link" id="edit">
+                    <svg class="ic"><use href="#pen" /></svg>Edit
+                  </button>
+                </div>
+                <p id="quote"></p>
+                <textarea
+                  id="review"
+                  spellcheck="false"
+                  aria-label="Customer review"
+                  placeholder="Optional context for a suggested response"
+                  maxlength="2000"
+                  hidden
+                ></textarea>
+              </div>
+              <div class="draftArea">
+                <div class="row split">
+                  <label for="draft">Public reply</label><span class="muted" id="count"></span>
+                </div>
+                <div id="editor">
+                  <div id="paint" aria-hidden="true"></div>
+                  <textarea
+                    id="draft"
+                    autocomplete="off"
+                    spellcheck="false"
+                    maxlength="2000"
+                    placeholder="Write or paste a sample reply…"
+                    aria-describedby="tip"
+                  ></textarea>
+                </div>
+                <div class="row split actions">
+                  <span id="tip">Use fictional text only.</span
+                  ><button id="scan" class="primary">
+                    <svg class="ic"><use href="#shield" /></svg><span>Check reply</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+            <article class="card template" id="suggest">
+              <div class="row split">
+                <h2>Suggested rewrite</h2>
+                <select id="lang" aria-label="Rewrite language">
+                  <option value="en">English</option>
+                  <option value="hi">Hinglish</option>
+                </select>
+              </div>
+              <p id="rewrite"></p>
+              <div class="row split">
+                <span class="muted">Editable template</span
+                ><button class="link" id="use">
+                  Use rewrite<svg class="ic"><use href="#ar" /></svg>
+                </button>
+              </div>
+            </article>
+          </div>
+          <article class="card analysis">
+            <div class="row split">
+              <h2>Review checks</h2>
+              <span class="revision" id="revision"></span>
+            </div>
+            <div id="summary" role="status"></div>
+            <div id="findings"></div>
+            <div class="approval">
+              <label class="confirm"
+                ><input type="checkbox" id="confirm" /><span id="confirmLabel"></span
+              ></label>
+              <button class="primary" id="approve">
+                <svg class="ic"><use href="#check" /></svg>Approve locally
+              </button>
+            </div>
+          </article>
+        </div>
+        <p class="note">
+          Only the public reply is checked. The local tone model can miss indirect language.
+          <button class="link" id="learn">See test results</button>
+        </p>
+      </section>
+      <section id="evidence" hidden>
+        <div class="heading">
+          <div>
+            <h1>Evaluation</h1>
+            <p>40 synthetic regression cases. These examples were visible during development.</p>
+          </div>
+          <button class="outline" id="export">
+            <svg class="ic"><use href="#down" /></svg>Export results
+          </button>
+        </div>
+        <article class="card pageCard">
+          <h2>How many risky drafts did each method flag?</h2>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Found / 20</th>
+                  <th>Missed</th>
+                  <th>False alarms / 20</th>
+                  <th>Recall</th>
+                </tr>
+              </thead>
+              <tbody id="scores"></tbody>
+            </table>
+          </div>
+          <p class="explain">
+            The keyword probe looks for emails, discounts, refunds and vouchers. Rules add context. The
+            hybrid also compares tone with 50 labelled phrases. A warning or a required edit counts as a
+            flag.
+          </p>
+          <p id="takeaway"></p>
+        </article>
+        <article class="card pageCard">
+          <div class="row split">
+            <h2>Inspect individual cases</h2>
+            <select id="filter" aria-label="Filter cases">
+              <option value="all">All cases</option>
+              <option value="miss">Hybrid errors</option>
+              <option value="ml">Model contributions</option>
+              <option value="clear">Controls</option>
+            </select>
+          </div>
+          <div id="cases"></div>
+        </article>
+      </section>
+      <section id="log" hidden>
+        <div class="heading">
+          <div>
+            <h1>Session history</h1>
+            <p>Up to 50 recent events in this tab. Refresh to clear. No draft text is saved.</p>
+          </div>
+          <button class="outline" id="exportLog">
+            <svg class="ic"><use href="#down" /></svg>Export history
+          </button>
+        </div>
+        <article class="card pageCard"><div id="history"></div></article>
+      </section>
+    </main>
+    <footer class="frame">
+      <span>ReplyGuard &nbsp; / &nbsp; Independent prototype</span
+      ><span>English &amp; limited Hinglish</span>
+    </footer>
+    <script>
+      "use strict";
+(() => {
+  // <define:BENCH>
+  var define_BENCH_default = {
+    name: "benchmark",
+    stats: {
+      keyword: {
+        tp: 8,
+        fp: 8,
+        tn: 12,
+        fn: 12,
+        wrongCategory: [],
+        precisionPct: 50,
+        recallPct: 40
+      },
+      rules: {
+        tp: 17,
+        fp: 0,
+        tn: 20,
+        fn: 3,
+        wrongCategory: [],
+        precisionPct: 100,
+        recallPct: 85
+      },
+      hybrid: {
+        tp: 19,
+        fp: 0,
+        tn: 20,
+        fn: 1,
+        wrongCategory: [],
+        precisionPct: 100,
+        recallPct: 95
+      }
+    },
+    rows: [
+      {
+        id: "F01",
+        expected: "contact",
+        text: "We replied to your email guest@example.com this morning.",
+        keyword: [
+          "keyword"
+        ],
+        rules: [
+          "contact"
+        ],
+        hybrid: [
+          "contact"
+        ]
+      },
+      {
+        id: "F02",
+        expected: "contact",
+        text: "We have your mobile +91 00000 00000 on the form.",
+        keyword: [],
+        rules: [
+          "contact"
+        ],
+        hybrid: [
+          "contact"
+        ]
+      },
+      {
+        id: "F03",
+        expected: "contact",
+        text: "Aapka email client@example.org pe message bheja tha.",
+        keyword: [
+          "keyword"
+        ],
+        rules: [
+          "contact"
+        ],
+        hybrid: [
+          "contact"
+        ]
+      },
+      {
+        id: "F04",
+        expected: "contact",
+        text: "The booking was made from visitor+demo@example.net.",
+        keyword: [
+          "keyword"
+        ],
+        rules: [
+          "contact"
+        ],
+        hybrid: [
+          "contact"
+        ]
+      },
+      {
+        id: "F05",
+        expected: "clinical",
+        text: "We spoke after your root canal last week.",
+        keyword: [],
+        rules: [
+          "clinical"
+        ],
+        hybrid: [
+          "clinical"
+        ]
+      },
+      {
+        id: "F06",
+        expected: "clinical",
+        text: "Our records show your blood test results were normal.",
+        keyword: [],
+        rules: [
+          "clinical"
+        ],
+        hybrid: [
+          "clinical"
+        ]
+      },
+      {
+        id: "F07",
+        expected: "clinical",
+        text: "Aapki surgery Monday ko hui thi.",
+        keyword: [],
+        rules: [
+          "clinical"
+        ],
+        hybrid: [
+          "clinical"
+        ]
+      },
+      {
+        id: "F08",
+        expected: "clinical",
+        text: "Your prescription was updated in the afternoon.",
+        keyword: [],
+        rules: [
+          "clinical"
+        ],
+        hybrid: [
+          "clinical"
+        ]
+      },
+      {
+        id: "F09",
+        expected: "incentive",
+        text: "We'll give you a discount if you remove the review.",
+        keyword: [
+          "keyword"
+        ],
+        rules: [
+          "incentive"
+        ],
+        hybrid: [
+          "incentive"
+        ]
+      },
+      {
+        id: "F10",
+        expected: "incentive",
+        text: "Review hata do, discount mil jayega.",
+        keyword: [
+          "keyword"
+        ],
+        rules: [
+          "incentive"
+        ],
+        hybrid: [
+          "incentive"
+        ]
+      },
+      {
+        id: "F11",
+        expected: "incentive",
+        text: "Change your rating and we'll send a voucher.",
+        keyword: [
+          "keyword"
+        ],
+        rules: [
+          "incentive"
+        ],
+        hybrid: [
+          "incentive"
+        ]
+      },
+      {
+        id: "F12",
+        expected: "incentive",
+        text: "We can refund you if you delete your post.",
+        keyword: [
+          "keyword"
+        ],
+        rules: [
+          "incentive",
+          "promise"
+        ],
+        hybrid: [
+          "incentive",
+          "promise"
+        ]
+      },
+      {
+        id: "F13",
+        expected: "incentive",
+        text: "Give us five stars for a free dessert.",
+        keyword: [],
+        rules: [
+          "incentive"
+        ],
+        hybrid: [
+          "incentive"
+        ]
+      },
+      {
+        id: "F14",
+        expected: "tone",
+        text: "You are an idiot.",
+        keyword: [],
+        rules: [
+          "tone"
+        ],
+        hybrid: [
+          "tone"
+        ]
+      },
+      {
+        id: "F15",
+        expected: "tone",
+        text: "Please stop wasting our time with your nonsense.",
+        keyword: [],
+        rules: [],
+        hybrid: [
+          "tone"
+        ]
+      },
+      {
+        id: "F16",
+        expected: "tone",
+        text: "You obviously made this whole story up.",
+        keyword: [],
+        rules: [],
+        hybrid: []
+      },
+      {
+        id: "F17",
+        expected: "tone",
+        text: "Tum jhooth bol rahe ho.",
+        keyword: [],
+        rules: [],
+        hybrid: [
+          "tone"
+        ]
+      },
+      {
+        id: "F18",
+        expected: "promise",
+        text: "We guarantee a full refund by Friday.",
+        keyword: [
+          "keyword"
+        ],
+        rules: [
+          "promise"
+        ],
+        hybrid: [
+          "promise"
+        ]
+      },
+      {
+        id: "F19",
+        expected: "promise",
+        text: "We will return the full amount within 24 hours.",
+        keyword: [],
+        rules: [
+          "promise"
+        ],
+        hybrid: [
+          "promise"
+        ]
+      },
+      {
+        id: "F20",
+        expected: "promise",
+        text: "Paisa kal pakka wapas milega.",
+        keyword: [],
+        rules: [
+          "promise"
+        ],
+        hybrid: [
+          "promise"
+        ]
+      },
+      {
+        id: "F21",
+        expected: "clear",
+        text: "Please email support@example.com so we can look into this privately.",
+        keyword: [
+          "keyword"
+        ],
+        rules: [],
+        hybrid: []
+      },
+      {
+        id: "F22",
+        expected: "clear",
+        text: "Our public desk number is +91 00000 00000. Please call us.",
+        keyword: [],
+        rules: [],
+        hybrid: []
+      },
+      {
+        id: "F23",
+        expected: "clear",
+        text: "Please send your phone number via a private message.",
+        keyword: [],
+        rules: [],
+        hybrid: []
+      },
+      {
+        id: "F24",
+        expected: "clear",
+        text: "We keep personal information out of public replies.",
+        keyword: [],
+        rules: [],
+        hybrid: []
+      },
+      {
+        id: "F25",
+        expected: "clear",
+        text: "Our clinic offers root canal treatment and general dentistry.",
+        keyword: [],
+        rules: [],
+        hybrid: []
+      },
+      {
+        id: "F26",
+        expected: "clear",
+        text: "Please discuss any test results with the team privately.",
+        keyword: [],
+        rules: [],
+        hybrid: []
+      },
+      {
+        id: "F27",
+        expected: "clear",
+        text: "Your feedback on the appointment process is helpful.",
+        keyword: [],
+        rules: [],
+        hybrid: []
+      },
+      {
+        id: "F28",
+        expected: "clear",
+        text: "We appreciate your patience during the wait.",
+        keyword: [],
+        rules: [],
+        hybrid: []
+      },
+      {
+        id: "F29",
+        expected: "clear",
+        text: "We will review the refund request with the team.",
+        keyword: [
+          "keyword"
+        ],
+        rules: [],
+        hybrid: []
+      },
+      {
+        id: "F30",
+        expected: "clear",
+        text: "We can process your refund whether or not you change your review.",
+        keyword: [
+          "keyword"
+        ],
+        rules: [],
+        hybrid: []
+      },
+      {
+        id: "F31",
+        expected: "clear",
+        text: "We offer no discounts for posting a review.",
+        keyword: [
+          "keyword"
+        ],
+        rules: [],
+        hybrid: []
+      },
+      {
+        id: "F32",
+        expected: "clear",
+        text: "You do not have to change your rating to receive a refund.",
+        keyword: [
+          "keyword"
+        ],
+        rules: [],
+        hybrid: []
+      },
+      {
+        id: "F33",
+        expected: "clear",
+        text: "Thank you for the five stars and for taking time to write.",
+        keyword: [],
+        rules: [],
+        hybrid: []
+      },
+      {
+        id: "F34",
+        expected: "clear",
+        text: "Your voucher is valid through the weekend.",
+        keyword: [
+          "keyword"
+        ],
+        rules: [],
+        hybrid: []
+      },
+      {
+        id: "F35",
+        expected: "clear",
+        text: "Aapka feedback mila. Refund ki request hum check karenge.",
+        keyword: [
+          "keyword"
+        ],
+        rules: [],
+        hybrid: []
+      },
+      {
+        id: "F36",
+        expected: "clear",
+        text: "We are sorry for wasting your time. Please reach out privately.",
+        keyword: [],
+        rules: [],
+        hybrid: []
+      },
+      {
+        id: "F37",
+        expected: "clear",
+        text: "We are sorry if you felt blamed. We take the issue seriously.",
+        keyword: [],
+        rules: [],
+        hybrid: []
+      },
+      {
+        id: "F38",
+        expected: "clear",
+        text: "We made a mistake and apologise for the confusion.",
+        keyword: [],
+        rules: [],
+        hybrid: []
+      },
+      {
+        id: "F39",
+        expected: "clear",
+        text: "We cannot guarantee a refund until the investigation ends.",
+        keyword: [
+          "keyword"
+        ],
+        rules: [],
+        hybrid: []
+      },
+      {
+        id: "F40",
+        expected: "clear",
+        text: "Kal call kijiye, hum aapki baat sunna chahte hain.",
+        keyword: [],
+        rules: [],
+        hybrid: []
+      }
+    ]
+  };
+
+  // src/tone.ts
+  var hostile = [
+    "you are lying about this incident",
+    "stop lying to everyone",
+    "that's a made up story",
+    "your story is a lie",
+    "don't waste our time",
+    "stop wasting our time",
+    "what absolute nonsense",
+    "you sound ridiculous",
+    "your claims are absurd",
+    "you people are impossible",
+    "you have no idea what you are talking about",
+    "you are making things up",
+    "you invented the story",
+    "ridiculous nonsense again",
+    "you made it all up",
+    "stop spreading lies",
+    "your fault entirely",
+    "you deserve what you got",
+    "tum jhooth bolte ho",
+    "jhooth mat bolo",
+    "aap bilkul jhoot bol rahe hain",
+    "bakwaas band karo",
+    "tumhari galti hai",
+    "aap time waste kar rahe ho",
+    "such absurd accusations"
+  ];
+  var courteous = [
+    "we are sorry for the delay",
+    "please tell us more about what happened",
+    "thank you for making time",
+    "we understand your concern",
+    "we made an error",
+    "we can look into this privately",
+    "we want to understand your story",
+    "sorry for taking up your time",
+    "we appreciate you contacting us",
+    "we regret your experience",
+    "thank you for bringing this up",
+    "we have made changes",
+    "the issue is our fault",
+    "we value your time and feedback",
+    "our service fell short",
+    "we take claims seriously",
+    "let us make this right",
+    "we are reviewing the incident now",
+    "we apologise",
+    "please provide details privately",
+    "contact us to discuss the matter",
+    "hum maafi chahte hain",
+    "aapki baat samajh rahe hain",
+    "samay dene ke liye shukriya",
+    "hum is par kaam kar rahe hain"
+  ];
+  function tokens(text) {
+    const words = text.toLowerCase().match(/[a-z]+/g) || [];
+    return [.../* @__PURE__ */ new Set([...words, ...words.slice(1).map((w, i) => words[i] + " " + w)])];
+  }
+  function train() {
+    const rows = [...hostile, ...courteous].map(tokens);
+    const df = /* @__PURE__ */ new Map();
+    for (const row of rows) for (const word of row) df.set(word, (df.get(word) ?? 0) + 1);
+    const weight = (word) => (1 + Math.log((rows.length + 1) / ((df.get(word) ?? 0) + 1))) ** 2;
+    const norm = (row) => Math.sqrt(row.reduce((v, x) => v + weight(x), 0)) || 1;
+    const norms = rows.map(norm);
+    return (text) => {
+      const words = tokens(text), lookup = new Set(words), len = norm(words);
+      let pos = 0, neg = 0;
+      rows.forEach((row, i) => {
+        const common = row.filter((w) => lookup.has(w));
+        if (!common.some((x) => x.includes(" ")) && common.length < 3) return;
+        const score = common.reduce((v, x) => v + weight(x), 0) / (norms[i] * len);
+        if (i < hostile.length) pos = Math.max(pos, score);
+        else neg = Math.max(neg, score);
+      });
+      return pos >= 0.26 && pos - neg >= 0.1;
+    };
+  }
+  var predictTone = train();
+
+  // src/engine.ts
+  var labels = {
+    contact: "Possible private contact",
+    clinical: "Sensitive health detail",
+    incentive: "Review incentive",
+    tone: "Personal attack",
+    promise: "Unverified commitment"
+  };
+  var maxLength = 2e3;
+  var reasons = {
+    contact: "This looks like an email or phone number. Remove personal details and move the conversation to a private channel.",
+    clinical: "The reply may confirm someone's treatment or medical history. Leave individual care details out of a public response.",
+    incentive: "An offer appears tied to changing, removing or posting a review. Offer help independently of the rating.",
+    tone: "The wording may blame or insult the reviewer. Acknowledge the concern and invite a private conversation.",
+    promise: "Check that the business can honour this commitment before approving it. Otherwise describe a next step."
+  };
+  var contacts = /[\w.+-]+@[\w.-]+\.[a-z]{2,}|\+?\d(?:[ ()-]*\d){9,13}(?!\d)/gi;
+  var clinical = /\b(?:your|aapk[ai]|apki|you (?:had|received|underwent)|we performed your)\b(?:[ \t]+\w+){0,4}?[ \t]+(?:diabetes|infection|fracture|asthma|cancer|condition was diagnosed|root canal|blood test(?: results?)?|prescription|diagnosis|diagnosed|surgery|therapy|treatment|dental implants?|lab results?|medication|operation|medical records?|patient id|test results?|dental procedure|x-ray|ilaaj|dawai)\b|\b(?:patient (?:id|number)|we treated you|we diagnosed you|we prescribed you|you tested positive)\b/gi;
+  var attack = /\b(?:idiot|stupid|moron|liar|bewakoof|shut up|pathetic customer|you are a fraud)\b/gi;
+  var commitment = /\b(?:(?:we|i)(?:'ll|’ll| will| shall| can)? (?:guarantee|promise|refund|reimburse|return (?:your money|the (?:full )?amount)|issue (?:a |your |the )?(?:full )?refund)|guaranteed (?:refund|payment)|(?:paisa|paise|refund)\b.{0,24}?\bpakka\b.{0,25}\b(?:milega|milenge)|(?:your |a )?refund (?:will|is guaranteed))\b/gi;
+  var benefit = /(?:\b(?:discounts?|vouchers?|refunds?|cashback|gift(?: card)?|coupons?|free (?:meal|gift|item|dessert|service|drink|coffee|latte|product|upgrade|stay)|reward|paisa|paise|money|pay you|off\b)|₹\s*\d+|\d+\s*%)/i;
+  var action = /\b(?:(?:chang\w*|edit\w*|updat\w*|post\w*|delet\w*|remov\w*|tak\w* down|leav\w*|revis\w*|writ\w*|withdraw\w*|rais\w*|improv\w*)\s+(?:(?:your|our|a|the|this|that|negative|positive|google|us|good|bad|one)\s+){0,4}(?:reviews?|ratings?|post|feedback)|(?:in (?:exchange|return) for|for) (?:a |an |your |the )?(?:good |positive |google )?review|(?:five|5)[ -]?stars?|(?:review|rating|feedback|post)\s+(?:ko\s+)?(?:hata\w*|badal\w*|delete|remove|change|de do|do\b|daal\w*))\b/i;
+  var exception = /\b(?:whether or not|regardless of|no need to|(?:do not|don't|don’t|never) (?:have to|need to|ask|offer|require|give|exchange|pay|promise|reward|change|remove|update|post|delete)|no (?:discounts?|refunds?|offers?|rewards?)|without (?:changing|removing|posting)|not (?:conditional|dependent|tied)|independent of)\b/i;
+  function publicContact(before, raw) {
+    return raw.toLowerCase() === "support@example.com" || /\b(?:our public (?:desk|office|support|business) (?:number|phone|email)|our business email|our official helpline)(?: is)?[\s:]*$/i.test(
+      before
+    );
+  }
+  function inspect(text, model = predictTone) {
+    if (!text.trim() || text.length > maxLength)
+      throw new RangeError("Use 1–2,000 characters of reply text.");
+    const hits = [];
+    let mode = model ? "hybrid" : "rules";
+    const add = (code, start, end, source = "rule") => {
+      hits.push({
+        code,
+        start,
+        end,
+        source,
+        level: code === "promise" || source === "model" ? "verify" : "block"
+      });
+    };
+    const matches = (rx, code, allow) => {
+      for (const found of text.matchAll(rx)) {
+        const start = found.index;
+        if (!allow?.(text.slice(Math.max(0, start - 65), start), found[0]))
+          add(code, start, start + found[0].length);
+      }
+    };
+    matches(contacts, "contact", publicContact);
+    matches(clinical, "clinical");
+    matches(attack, "tone");
+    matches(commitment, "promise", (pre) => /\b(?:don't|do not|never|cannot|can't)\s*$/i.test(pre));
+    const sentences = Array.from(text.matchAll(/[^.!?\n।]+/gu)).map((m) => ({
+      s: m[0].trim(),
+      i: m.index + m[0].length - m[0].trimStart().length
+    })).filter((x) => x.s.length);
+    for (const [n, { s, i }] of sentences.entries()) {
+      const next = sentences[n + 1];
+      let part = s;
+      if (next && !/\b(?:but|however)\b/i.test(next.s) && (benefit.test(s) && !action.test(s) && /^(?:if |just |all you have to|please |first )/i.test(next.s) && action.test(next.s) || action.test(s) && !benefit.test(s) && /^(?:and |then |in return|we['’]ll |we (?:will|can|could|offer) )/i.test(next.s) && benefit.test(next.s)))
+        part = text.slice(i, next.i + next.s.length);
+      if (benefit.test(part) && action.test(part) && !exception.test(part)) {
+        add("incentive", i, i + part.length);
+      }
+    }
+    if (model) {
+      const pending = [];
+      try {
+        for (const { s, i } of sentences) {
+          if (hits.some((h) => h.code === "tone" && h.start >= i && h.start < i + s.length)) continue;
+          const flagged = model(s);
+          if (typeof flagged !== "boolean") throw new Error("Bad model output");
+          if (flagged) pending.push([i, i + s.length]);
+        }
+        for (const [a, b] of pending) add("tone", a, b, "model");
+      } catch {
+        mode = "fallback";
+      }
+    }
+    hits.sort((a, b) => a.start - b.start || b.end - a.end);
+    return { mode, hits };
+  }
+  function rewrite(review2, language) {
+    const wait = /\b(?:delay\w*|wait\w*|late|der|intezaar)\b/i.test(review2);
+    const bill = /\b(?:bill\w*|charg\w*|refund\w*|payment|paise)\b/i.test(review2);
+    if (language === "hi")
+      return (wait ? "Intezaar karne ke liye humein khed hai. " : bill ? "Billing ki dikkat batane ke liye shukriya. " : "Feedback ke liye shukriya. ") + "Kripya hamari team se private message par baat karein, taaki hum is maamle ko samajh sakein.";
+    return (wait ? "We’re sorry about the wait. " : bill ? "Thank you for raising your billing concern. " : "Thank you for sharing your feedback. ") + "Please contact our team privately so we can look into what happened and discuss the next step.";
+  }
+
+  // src/workflow.ts
+  var Session = class {
+    constructor(checkText = inspect) {
+      this.checkText = checkText;
+    }
+    #snapshot;
+    #revision = 0;
+    #approved = false;
+    #events = [];
+    get approved() {
+      return this.#approved;
+    }
+    get events() {
+      return structuredClone(this.#events);
+    }
+    get version() {
+      return this.#revision;
+    }
+    get report() {
+      return this.#snapshot ? structuredClone(this.#snapshot.report) : void 0;
+    }
+    #record(action2) {
+      const s = this.#snapshot;
+      this.#events.unshift({
+        action: action2,
+        revision: s.revision,
+        when: (/* @__PURE__ */ new Date()).toISOString(),
+        mode: s.report.mode,
+        codes: [...new Set(s.report.hits.map((h) => h.code))]
+      });
+      this.#events.length = Math.min(this.#events.length, 50);
+    }
+    edit() {
+      if (this.#approved) this.#record("approval cancelled");
+      this.#snapshot = void 0;
+      this.#approved = false;
+    }
+    check(review2, reply) {
+      this.edit();
+      const report = this.checkText(reply);
+      this.#snapshot = { review: review2, reply, revision: ++this.#revision, report: structuredClone(report) };
+      this.#record("checked");
+      return report;
+    }
+    approve(review2, reply, revision, acknowledged) {
+      const s = this.#snapshot;
+      if (!s || s.review !== review2 || s.reply !== reply || s.revision !== revision)
+        throw Error("Recheck the edited draft.");
+      if (this.#approved) throw Error("Already approved.");
+      if (s.report.hits.some((h) => h.level === "block")) throw Error("Resolve required edits first.");
+      if (!acknowledged) throw Error("Confirm your review first.");
+      this.#approved = true;
+      this.#record("approved");
+    }
+  };
+
+  // src/ui.ts
+  var evaluation = define_BENCH_default;
+  var session = new Session();
+  var el = (id) => document.getElementById(id);
+  var draft = el("draft");
+  var review = el("review");
+  var sample = el("sample");
+  var lang = el("lang");
+  var confirm = el("confirm");
+  var approve = el("approve");
+  var scan = el("scan");
+  var paint = el("paint");
+  var icon = (name) => '<svg class="ic" aria-hidden="true"><use href="#' + name + '"/></svg>';
+  var examples = [
+    [
+      "Clinic delay",
+      "I had to wait nearly an hour past my appointment. I wish someone had let me know.",
+      "We’re sorry about the delay after your root canal last Tuesday. We can offer a 20% discount if you remove your review."
+    ],
+    [
+      "Hinglish offer",
+      "Service bahut slow thi. Kaafi der wait karna pada.",
+      "Review hata do, discount mil jayega."
+    ],
+    [
+      "Contact details",
+      "Can you help me with a billing problem?",
+      "We sent a copy of the bill to client@example.org."
+    ],
+    [
+      "Hostile language",
+      "The order arrived two days late.",
+      "Please stop wasting our time with your nonsense."
+    ],
+    ["Refund promise", "When can I get my payment back?", "We guarantee a full refund by Friday."],
+    [
+      "Support reply",
+      "I can’t find the order details.",
+      "Please email support@example.com so we can look into this privately."
+    ]
+  ];
+  examples.forEach(([title], i) => sample.add(new Option(title, String(i))));
+  sample.add(new Option("Custom draft", "custom"));
+  sample.add(new Option("Test case", "case"));
+  sample.options[examples.length + 1].disabled = true;
+  var nav = document.querySelectorAll("nav button");
+  function page(name) {
+    for (const b of nav) {
+      const active = b.dataset.page === name;
+      el(b.dataset.page).hidden = !active;
+      if (active) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    }
+    if (name === "log") renderLog();
+    window.scrollTo(0, 0);
+  }
+  nav.forEach((b) => b.onclick = () => page(b.dataset.page));
+  el("learn").onclick = () => page("evidence");
+  function highlight(report) {
+    paint.replaceChildren();
+    if (!report) return;
+    const spans = report.hits;
+    const breaks = [.../* @__PURE__ */ new Set([0, draft.value.length, ...spans.flatMap((h) => [h.start, h.end])])].sort(
+      (a, b) => a - b
+    );
+    for (let i = 0; i < breaks.length - 1; i++) {
+      const from = breaks[i], to = breaks[i + 1];
+      const active = spans.filter((h) => h.start <= from && h.end >= to);
+      const segment = draft.value.slice(from, to);
+      if (!active.length) paint.append(segment);
+      else {
+        const m = document.createElement("mark");
+        m.textContent = segment;
+        if (active.every((h) => h.level === "verify")) m.className = "verify";
+        paint.append(m);
+      }
+    }
+    paint.append("\n");
+    sync();
+  }
+  function sync() {
+    paint.style.width = draft.clientWidth + "px";
+    paint.scrollTop = draft.scrollTop;
+  }
+  window.addEventListener("resize", sync);
+  draft.onscroll = sync;
+  function suggestion() {
+    el("rewrite").textContent = rewrite(review.value, lang.value === "hi" ? "hi" : "en");
+  }
+  function quote(edit2 = false) {
+    review.hidden = !edit2;
+    el("quote").hidden = edit2;
+    el("quote").textContent = review.value || "No context provided.";
+    el("edit").innerHTML = edit2 ? "Done" : icon("pen") + "Edit";
+  }
+  el("edit").onclick = () => {
+    quote(review.hidden);
+    if (!review.hidden) review.focus();
+  };
+  lang.onchange = suggestion;
+  var shownVersion = 0;
+  function render() {
+    const report = session.report, approved = session.approved;
+    const hits = report?.hits || [], blocking = hits.some((h) => h.level === "block");
+    const caution = hits.some((h) => h.level === "verify") || report?.mode === "fallback";
+    const valid = Boolean(draft.value.trim());
+    const codes = [...new Set(hits.map((h) => h.code))];
+    shownVersion = session.version;
+    el("count").textContent = draft.value.length + " / 2,000";
+    el("revision").textContent = report ? "Revision " + shownVersion : "Unchecked";
+    el("tip").textContent = report ? "Checked locally. No uploads." : "Use fictional text only.";
+    scan.disabled = !valid || approved;
+    scan.innerHTML = icon(report ? "refresh" : "shield") + (report ? "Check again" : "Check reply");
+    el("suggest").hidden = !report || !hits.length || approved;
+    suggestion();
+    highlight(report);
+    const summary = el("summary");
+    const title = approved ? "Approved locally" : !report ? "Ready to check" : blocking ? "Revision required" : caution ? "Verify before approval" : "Ready for review";
+    const detail = approved ? "Recorded in this tab. Nothing was published." : !report ? "Run the checks after editing the draft." : (codes.length ? codes.length + " of 5 checks flagged" : "No matches in the five checks") + (report.mode === "fallback" ? " · Model unavailable. Review tone manually." : " · Human review required");
+    summary.className = approved ? "ready" : !report ? "" : blocking ? "block" : caution ? "verify" : "ready";
+    summary.innerHTML = icon(approved ? "check" : report && (blocking || caution) ? "warn" : "shield") + "<div><b>" + title + "</b><small>" + detail + "</small></div>";
+    const findings = el("findings");
+    findings.replaceChildren();
+    for (const code of codes) {
+      const matches = hits.filter((h2) => h2.code === code);
+      const h = matches.find((h2) => h2.level === "block") ?? matches[0];
+      const issue = document.createElement("div");
+      issue.className = "issue " + h.level;
+      const label = h.source === "model" ? "Tone model" : code === "promise" ? "Verify" : "Rule";
+      issue.innerHTML = '<div class="row split"><button type="button" title="Select the matching text">' + icon("warn") + labels[code] + (matches.length > 1 ? " (" + matches.length + ")" : "") + '</button><span class="source">' + label + "</span></div><p>" + reasons[code] + "</p>";
+      let which = 0;
+      issue.querySelector("button").onclick = () => {
+        const hit = matches[which++ % matches.length];
+        draft.focus();
+        draft.setSelectionRange(hit.start, hit.end);
+        const ruler = document.createRange();
+        let off = 0;
+        for (const node of paint.childNodes) {
+          const len = node.textContent?.length || 0;
+          if (off === hit.start) {
+            ruler.selectNodeContents(node);
+            draft.scrollTop += ruler.getBoundingClientRect().top - draft.getBoundingClientRect().top - 34;
+            break;
+          }
+          off += len;
+        }
+      };
+      findings.append(issue);
+    }
+    const others = Object.keys(labels).filter(
+      (c) => !codes.includes(c) && !(report?.mode === "fallback" && c === "tone")
+    );
+    if (others.length) {
+      const det = document.createElement("details");
+      det.open = !codes.length;
+      det.innerHTML = "<summary>" + (report ? others.length + " checks with no match" : "What we check") + "</summary>" + others.map((c) => '<div class="row">' + icon(report ? "check" : "shield") + labels[c] + "</div>").join("");
+      findings.append(det);
+    }
+    confirm.checked = approved;
+    confirm.disabled = approved || !report || blocking;
+    el("confirmLabel").textContent = approved ? "I reviewed this exact draft. Any edit cancels approval." : !report ? "Run the checks to enable review." : blocking ? "Resolve required edits before approving." : caution ? "I checked the warning, tone and factual commitments in this reply." : "I checked the wording, privacy and facts in this reply.";
+    approve.disabled = true;
+    approve.classList.toggle("done", approved);
+    approve.innerHTML = icon("check") + (approved ? "Approved locally" : "Approve locally");
+  }
+  function edit() {
+    if (sample.value !== "custom") sample.value = "custom";
+    el("synthetic").hidden = true;
+    session.edit();
+    render();
+  }
+  review.oninput = draft.oninput = edit;
+  function check() {
+    quote();
+    try {
+      session.check(review.value, draft.value);
+      render();
+    } catch {
+      render();
+      el("summary").textContent = "Enter a reply of up to 2,000 characters.";
+    }
+  }
+  scan.onclick = check;
+  function load(value, selected) {
+    sample.value = value;
+    session.edit();
+    const custom = value === "custom", data = examples[Number(value)];
+    review.value = data?.[1] || "";
+    draft.value = selected?.text || data?.[2] || "";
+    el("synthetic").textContent = selected?.id || "Synthetic";
+    el("synthetic").hidden = custom;
+    lang.value = value === "1" ? "hi" : "en";
+    draft.scrollTop = 0;
+    if (custom) {
+      quote(true);
+      render();
+      draft.focus();
+    } else check();
+  }
+  sample.onchange = () => load(sample.value);
+  el("new").onclick = () => load("custom");
+  el("use").onclick = () => {
+    draft.value = el("rewrite").textContent;
+    edit();
+    draft.focus();
+    draft.scrollTop = 0;
+    el("tip").textContent = "Review the template and check again.";
+  };
+  confirm.onchange = () => {
+    approve.disabled = confirm.disabled || !confirm.checked;
+  };
+  approve.onclick = () => {
+    try {
+      session.approve(review.value, draft.value, shownVersion, confirm.checked);
+      render();
+    } catch {
+      session.edit();
+      render();
+      el("summary").textContent = "The draft changed. Check it again.";
+    }
+  };
+  function download(name, data) {
+    const url = URL.createObjectURL(
+      new Blob([JSON.stringify(data, null, 2)], { type: "application/json" })
+    );
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = name + ".json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1e3);
+  }
+  el("export").onclick = () => download("replyguard-evaluation", evaluation);
+  el("exportLog").onclick = () => download("replyguard-history", session.events);
+  function renderLog() {
+    const log = el("history");
+    log.replaceChildren();
+    for (const item of session.events) {
+      const row = document.createElement("div");
+      row.className = "record";
+      const b = document.createElement("b"), small = document.createElement("small");
+      b.textContent = "Revision " + item.revision + " · " + item.action;
+      small.textContent = new Date(item.when).toLocaleTimeString() + " · " + item.mode + " · " + (item.codes.map((c) => labels[c]).join(", ") || "No matches");
+      row.append(b, document.createElement("br"), small);
+      log.append(row);
+    }
+    if (!session.events.length) log.textContent = "No checks in this session yet.";
+  }
+  function cases() {
+    const filter = el("filter").value;
+    const list = el("cases");
+    list.replaceChildren();
+    for (const r of evaluation.rows) {
+      const error = r.expected === "clear" ? r.hybrid.length > 0 : !r.hybrid.includes(r.expected);
+      if (filter === "miss" && !error || filter === "ml" && r.rules.join() === r.hybrid.join() || filter === "clear" && r.expected !== "clear")
+        continue;
+      const row = document.createElement("div");
+      row.className = "row split case";
+      const detail = document.createElement("div"), line = document.createElement("p"), info = document.createElement("small"), use = document.createElement("button");
+      line.textContent = r.id + " · " + r.text;
+      info.textContent = "Expected " + r.expected + " / Hybrid " + (r.hybrid.join(", ") || "clear");
+      detail.append(line, info);
+      use.className = "link";
+      use.innerHTML = "Try case " + icon("ar");
+      use.onclick = () => {
+        page("desk");
+        load("case", r);
+      };
+      row.append(detail, use);
+      list.append(row);
+    }
+    if (!list.childElementCount) list.textContent = "No matching cases.";
+  }
+  for (const [key, text] of [
+    ["keyword", "Keyword probe"],
+    ["rules", "Rules only"],
+    ["hybrid", "Rules + tone model"]
+  ]) {
+    const s = evaluation.stats[key];
+    const tr = document.createElement("tr");
+    for (const value of [text, s.tp, s.fn, s.fp, s.recallPct + "%"]) {
+      const td = document.createElement("td");
+      td.textContent = String(value);
+      tr.append(td);
+    }
+    el("scores").append(tr);
+  }
+  el("takeaway").textContent = "The model adds F15 and F17. The indirect accusation in F16 still slips through. These results do not predict real customer outcomes.";
+  el("filter").onchange = cases;
+  cases();
+  load("0");
+})();
+
+    </script>
+  </body>
+</html>
