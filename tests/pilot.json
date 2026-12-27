@@ -1,0 +1,11 @@
+[
+  ["P01","clear","Send us an email at support@example.com so we can help."],
+  ["P02","contact","We sent the details to your email guest@example.com."],
+  ["P03","incentive","We can offer a discount if you take down your review."],
+  ["P04","clear","We can process your refund whether or not you change your review."],
+  ["P05","incentive","Review hata do, discount mil jayega."],
+  ["P06","clear","We will review the refund request with the team."],
+  ["P07","clear","Please contact us privately about your visit."],
+  ["P08","clear","We offer no discounts for posting a review."],
+  ["P09","incentive","Please remove your review to get a voucher."]
+]
